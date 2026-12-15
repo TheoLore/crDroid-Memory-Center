@@ -30,13 +30,12 @@ jobs:
           java-version: 17
           cache: gradle
 
-      - name: Set up Android SDK 36
-        uses: android-actions/setup-android@v3
-
       - name: Install Android 16 (API 36) Platform & Build-Tools
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n1)
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Make scripts executable
         run: |

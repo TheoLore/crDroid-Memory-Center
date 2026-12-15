@@ -1,24 +1,21 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 7f08bbb22eec79ee93ba844b727b96e7e4c4fcce Mon Sep 17 00:00:00 2001
 From: crDroid Memory Center Contributors <memorycenter@crdroid.org>
-Date: Tue, 15 Dec 2026 18:00:00 +0000
+Date: Tue, 15 Dec 2026 18:25:08 +0000
 Subject: [PATCH] crDroidSettings: Add Memory Center entry under Miscellaneous
 
-Adds a native Settings -> crDroid Settings -> Miscellaneous -> Memory Center
-preference launching org.crdroid.memorycenter.
-
 ---
- res/drawable/ic_memory_center.xml | 12 ++++++++++++
+ res/drawable/ic_memory_center.xml | 11 +++++++++++
  res/values/cr_strings.xml         |  4 ++++
- res/xml/crdroid_settings_misc.xml | 11 +++++++++++
- 3 files changed, 27 insertions(+)
+ res/xml/crdroid_settings_misc.xml | 13 +++++++++++++
+ 3 files changed, 28 insertions(+)
  create mode 100644 res/drawable/ic_memory_center.xml
 
 diff --git a/res/drawable/ic_memory_center.xml b/res/drawable/ic_memory_center.xml
 new file mode 100644
-index 0000000..1111111
+index 0000000..5645e53
 --- /dev/null
 +++ b/res/drawable/ic_memory_center.xml
-@@ -0,0 +1,12 @@
+@@ -0,0 +1,11 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<vector xmlns:android="http://schemas.android.com/apk/res/android"
 +    android:width="24dp"
@@ -31,10 +28,11 @@ index 0000000..1111111
 +        android:pathData="M9,2v2H7C5.9,4 5,4.9 5,6v2H3v2h2v4H3v2h2v2c0,1.1 0.9,2 2,2h2v2h2v-2h2v2h2v-2h2c1.1,0 2,-0.9 2,-2v-2h2v-2h-2v-4h2V8h-2V6c0,-1.1 -0.9,-2 -2,-2h-2V2h-2v2h-2V2H9zM17,18H7V6h10V18zM9,11h2l1,-2.5L13.5,14l1,-2H15v2h-0.2l-1.3,2.5L12,11.2L10.8,13H9V11z" />
 +</vector>
 diff --git a/res/values/cr_strings.xml b/res/values/cr_strings.xml
-index 2222222..3333333 100644
+index b9d65fc..9946bcb 100644
 --- a/res/values/cr_strings.xml
 +++ b/res/values/cr_strings.xml
-@@ -1620,4 +1620,8 @@
+@@ -1886,4 +1886,8 @@ A small donation helps keep this project alive and improving. You can dismiss th
+     <string name="reading_engine_mode_title">Comfort display (Reading mode)</string>
      <string name="display_engine_default">Default</string>
      <string name="display_engine_mode_footer_text">Inspired by Sony\'s Bravia/X-Reality engine, the Display Engine features Vivid mode for enhanced brightness and color saturation, X-Reality mode for improved detail and color accuracy, and Triluminous mode for a wider color range.</string>
 +
@@ -43,10 +41,10 @@ index 2222222..3333333 100644
 +    <string name="memory_center_summary">Inspect RAM, zRAM, Deep Sleep apps, and memory pressure</string>
  </resources>
 diff --git a/res/xml/crdroid_settings_misc.xml b/res/xml/crdroid_settings_misc.xml
-index 4444444..5555555 100644
+index 9fff29c..ba76702 100644
 --- a/res/xml/crdroid_settings_misc.xml
 +++ b/res/xml/crdroid_settings_misc.xml
-@@ -52,6 +52,17 @@
+@@ -55,6 +55,19 @@
              android:targetClass="io.chaldeaprjkt.gamespace.settings.SettingsActivity" />
      </Preference>
  
@@ -56,6 +54,7 @@ index 4444444..5555555 100644
 +        android:icon="@drawable/ic_memory_center"
 +        android:title="@string/memory_center_title"
 +        android:summary="@string/memory_center_summary">
++
 +        <intent
 +            android:action="org.crdroid.memorycenter.ACTION_OPEN_MEMORY_CENTER"
 +            android:targetPackage="org.crdroid.memorycenter"
@@ -66,4 +65,5 @@ index 4444444..5555555 100644
      <com.crdroid.settings.preferences.GlobalSettingSwitchPreference
          android:key="pm_downgrade_allowed"
 -- 
-2.47.0
+2.39.5
+

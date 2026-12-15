@@ -1,18 +1,17 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 6160bf025aedc412bb733837dc09e7246f69b562 Mon Sep 17 00:00:00 2001
 From: crDroid Memory Center Contributors <memorycenter@crdroid.org>
-Date: Tue, 15 Dec 2026 18:00:00 +0000
+Date: Tue, 15 Dec 2026 18:25:14 +0000
 Subject: [PATCH] vendor/crdroid: Include MemoryCenter for chime builds
 
-Target branch: crdroidandroid/android_vendor_crdroid 16.0
 ---
  config/crdroid.mk | 5 +++++
  1 file changed, 5 insertions(+)
 
 diff --git a/config/crdroid.mk b/config/crdroid.mk
-index 1111111..2222222 100644
+index 65d0976..e9a5313 100644
 --- a/config/crdroid.mk
 +++ b/config/crdroid.mk
-@@ -57,6 +57,11 @@ PRODUCT_PACKAGES += \
+@@ -56,6 +56,11 @@ PRODUCT_PACKAGES += \
      OmniJaws \
      OmniStyle
  
@@ -25,4 +24,5 @@ index 1111111..2222222 100644
  PRODUCT_PACKAGES += \
      MatLog
 -- 
-2.47.0
+2.39.5
+

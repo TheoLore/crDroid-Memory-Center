@@ -1,26 +1,20 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From 61fe63b6d975b9e6983ccdfe3c72a965d0289020 Mon Sep 17 00:00:00 2001
 From: crDroid Memory Center Contributors <memorycenter@crdroid.org>
-Date: Tue, 15 Dec 2026 18:00:00 +0000
-Subject: [PATCH] chime: Add MemoryCenter, sepolicy, and conservative 4GB tuning
+Date: Tue, 15 Dec 2026 18:25:10 +0000
+Subject: [PATCH] chime: Add MemoryCenter, sepolicy, and conservative 4GB
+ tuning
 
-Target branch: crdroidandroid/android_device_xiaomi_chime 16.0
-
-- Includes MemoryCenter and privapp-permissions-org.crdroid.memorycenter.xml
-- Adds SELinux domain memorycenter_app under sepolicy/private
-- Adds conservative 4 GB tuning in init.target.rc (vm.swappiness=100 vs 160,
-  PSI LMKD thresholds calibrated for 4 GB LPDDR4X without disabling zRAM or LMKD)
 ---
- device.mk                                     | 10 ++++++++++
- rootdir/etc/init.target.rc                    |  6 +++++-
- sepolicy/private/memorycenter_app.te          |  1 +
- sepolicy/private/seapp_contexts               |  1 +
- 4 files changed, 17 insertions(+), 1 deletion(-)
+ device.mk                       | 10 ++++++++++
+ rootdir/etc/init.target.rc      |  3 ++-
+ sepolicy/private/seapp_contexts |  1 +
+ 3 files changed, 13 insertions(+), 1 deletion(-)
 
 diff --git a/device.mk b/device.mk
-index 1111111..2222222 100644
+index 2032d7a..223f42e 100644
 --- a/device.mk
 +++ b/device.mk
-@@ -285,3 +285,13 @@ PRODUCT_COPY_FILES += \
+@@ -577,3 +577,13 @@ PRODUCT_COPY_FILES += \
      $(LOCAL_PATH)/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
      $(LOCAL_PATH)/wifi/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/WCNSS_qcom_cfg.ini \
      $(LOCAL_PATH)/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
@@ -35,10 +29,10 @@ index 1111111..2222222 100644
 +    ro.lmk.psi_complete_stall_ms=700 \
 +    ro.lmk.thrashing_limit=100
 diff --git a/rootdir/etc/init.target.rc b/rootdir/etc/init.target.rc
-index 3333333..4444444 100644
+index 228e7e9..c0b365c 100644
 --- a/rootdir/etc/init.target.rc
 +++ b/rootdir/etc/init.target.rc
-@@ -494,7 +494,11 @@ on property:sys.boot_completed=1
+@@ -494,7 +494,8 @@ on property:sys.boot_completed=1
      
      chmod 0664 /sys/block/zram0/use_dedup
      write /proc/sys/vm/page-cluster 0
@@ -49,11 +43,12 @@ index 3333333..4444444 100644
      swapon_all /vendor/etc/fstab.zram
  
 diff --git a/sepolicy/private/seapp_contexts b/sepolicy/private/seapp_contexts
-index 5555555..6666666 100644
+index 6c11e38..33b50b6 100644
 --- a/sepolicy/private/seapp_contexts
 +++ b/sepolicy/private/seapp_contexts
 @@ -1 +1,2 @@
  user=system seinfo=platform name=org.lineageos.settings domain=xiaomiparts_app type=system_app_data_file
 +user=_app seinfo=platform name=org.crdroid.memorycenter domain=memorycenter_app type=system_app_data_file levelFrom=all
 -- 
-2.47.0
+2.39.5
+
