@@ -1,0 +1,2 @@
+# Map org.crdroid.memorycenter (platform-signed system_ext priv-app) to dedicated SELinux domain
+user=_app seinfo=platform name=org.crdroid.memorycenter domain=memorycenter_app type=system_app_data_file levelFrom=all

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MemoryCenter" parent="Theme.Material3.DayNight.NoActionBar" />
+
+    <style name="Theme.MemoryCenter.Splash" parent="Theme.MemoryCenter">
+        <item name="android:windowSplashScreenBackground">#0B1320</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="android:postSplashScreenTheme">@style/Theme.MemoryCenter</item>
+    </style>
+</resources>

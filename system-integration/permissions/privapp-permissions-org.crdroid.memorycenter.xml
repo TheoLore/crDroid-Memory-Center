@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The crDroid Android Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<permissions>
+    <privapp-permissions package="org.crdroid.memorycenter">
+        <permission name="android.permission.PACKAGE_USAGE_STATS" />
+        <permission name="android.permission.CHANGE_APP_IDLE_STATE" />
+        <permission name="android.permission.MANAGE_APP_OPS_MODES" />
+        <permission name="android.permission.MANAGE_NETWORK_POLICY" />
+        <permission name="android.permission.READ_DEVICE_CONFIG" />
+        <permission name="android.permission.WRITE_DEVICE_CONFIG" />
+        <permission name="android.permission.FORCE_STOP_PACKAGES" />
+    </privapp-permissions>
+</permissions>

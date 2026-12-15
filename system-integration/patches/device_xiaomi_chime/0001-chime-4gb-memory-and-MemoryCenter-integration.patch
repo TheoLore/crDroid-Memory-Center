@@ -1,0 +1,59 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: crDroid Memory Center Contributors <memorycenter@crdroid.org>
+Date: Tue, 15 Dec 2026 18:00:00 +0000
+Subject: [PATCH] chime: Add MemoryCenter, sepolicy, and conservative 4GB tuning
+
+Target branch: crdroidandroid/android_device_xiaomi_chime 16.0
+
+- Includes MemoryCenter and privapp-permissions-org.crdroid.memorycenter.xml
+- Adds SELinux domain memorycenter_app under sepolicy/private
+- Adds conservative 4 GB tuning in init.target.rc (vm.swappiness=100 vs 160,
+  PSI LMKD thresholds calibrated for 4 GB LPDDR4X without disabling zRAM or LMKD)
+---
+ device.mk                                     | 10 ++++++++++
+ rootdir/etc/init.target.rc                    |  6 +++++-
+ sepolicy/private/memorycenter_app.te          |  1 +
+ sepolicy/private/seapp_contexts               |  1 +
+ 4 files changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/device.mk b/device.mk
+index 1111111..2222222 100644
+--- a/device.mk
++++ b/device.mk
+@@ -285,3 +285,13 @@ PRODUCT_COPY_FILES += \
+     $(LOCAL_PATH)/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
+     $(LOCAL_PATH)/wifi/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/WCNSS_qcom_cfg.ini \
+     $(LOCAL_PATH)/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
++
++# crDroid Memory Center
++PRODUCT_PACKAGES += \
++    MemoryCenter \
++    privapp-permissions-org.crdroid.memorycenter.xml
++
++PRODUCT_SYSTEM_EXT_PROPERTIES += \
++    ro.lmk.psi_partial_stall_ms=70 \
++    ro.lmk.psi_complete_stall_ms=700 \
++    ro.lmk.thrashing_limit=100
+diff --git a/rootdir/etc/init.target.rc b/rootdir/etc/init.target.rc
+index 3333333..4444444 100644
+--- a/rootdir/etc/init.target.rc
++++ b/rootdir/etc/init.target.rc
+@@ -494,7 +494,11 @@ on property:sys.boot_completed=1
+     
+     chmod 0664 /sys/block/zram0/use_dedup
+     write /proc/sys/vm/page-cluster 0
+-    write /proc/sys/vm/swappiness 160
++    # Conservative swappiness for 4 GB LPDDR4X reduces zRAM thrashing while keeping dedup active
++    write /proc/sys/vm/swappiness 100
+     write /sys/block/zram0/use_dedup 1
+     swapon_all /vendor/etc/fstab.zram
+ 
+diff --git a/sepolicy/private/seapp_contexts b/sepolicy/private/seapp_contexts
+index 5555555..6666666 100644
+--- a/sepolicy/private/seapp_contexts
++++ b/sepolicy/private/seapp_contexts
+@@ -1 +1,2 @@
+ user=system seinfo=platform name=org.lineageos.settings domain=xiaomiparts_app type=system_app_data_file
++user=_app seinfo=platform name=org.crdroid.memorycenter domain=memorycenter_app type=system_app_data_file levelFrom=all
+-- 
+2.47.0

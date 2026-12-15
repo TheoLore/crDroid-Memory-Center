@@ -1,0 +1,37 @@
+# Copyright (C) 2026 The crDroid Android Project
+# SPDX-License-Identifier: Apache-2.0
+
+type memorycenter_app, domain;
+app_domain(memorycenter_app)
+
+# Required platform service bindings for MemoryMonitor, AppManager, SleepManager, and PerformanceController
+allow memorycenter_app {
+    activity_service
+    activity_task_service
+    appops_service
+    device_config_updatable_service
+    media_session_service
+    network_policy_service
+    power_service
+    role_service
+    settings_service
+    telecom_service
+    usagestats_service
+}:service_manager find;
+
+# App private data (DataStore persistence surviving reboot)
+allow memorycenter_app system_app_data_file:dir create_dir_perms;
+allow memorycenter_app system_app_data_file:{ file lnk_file } create_file_perms;
+
+# Read-only kernel memory & zRAM telemetry (/proc/meminfo, /proc/vmstat, /proc/swaps, /proc/loadavg, /proc/pressure/memory, /sys/block/zram0)
+allow memorycenter_app {
+    proc_loadavg
+    proc_meminfo
+    proc_pressure_mem
+    proc_swaps
+    proc_version
+    proc_vmstat
+}:file r_file_perms;
+
+allow memorycenter_app sysfs_zram:dir r_dir_perms;
+allow memorycenter_app sysfs_zram:file r_file_perms;

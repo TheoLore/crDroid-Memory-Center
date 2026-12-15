@@ -1,0 +1,65 @@
+//
+// Copyright (C) 2026 The crDroid Android Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+// Place this repository at packages/apps/MemoryCenter inside the crDroid 12.14 (16.0) tree.
+
+android_app {
+    name: "MemoryCenter",
+
+    srcs: [
+        "core/compatibility/src/main/kotlin/**/*.kt",
+        "core/diagnostics/src/main/kotlin/**/*.kt",
+        "core/monitor/src/main/kotlin/**/*.kt",
+        "core/system/src/main/kotlin/**/*.kt",
+        "core/apps/src/main/kotlin/**/*.kt",
+        "core/sleep/src/main/kotlin/**/*.kt",
+        "core/engine/src/main/kotlin/**/*.kt",
+        "core/performance/src/main/kotlin/**/*.kt",
+        "app/src/main/kotlin/**/*.kt",
+    ],
+
+    resource_dirs: [
+        "app/src/main/res",
+    ],
+
+    manifest: "app/src/main/AndroidManifest.xml",
+
+    platform_apis: true,
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+
+    optimize: {
+        enabled: false,
+    },
+
+    static_libs: [
+        "androidx.activity_activity-compose",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-extended",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.core_core-ktx",
+        "androidx.datastore_datastore-preferences",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.lifecycle_lifecycle-viewmodel-compose",
+        "androidx.navigation_navigation-compose",
+        "androidx.work_work-runtime-ktx",
+        "com.google.android.material_material",
+        "kotlinx-coroutines-android",
+        "kotlinx-serialization-json",
+    ],
+
+    required: [
+        "privapp-permissions-org.crdroid.memorycenter.xml",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-org.crdroid.memorycenter.xml",
+    src: "system-integration/permissions/privapp-permissions-org.crdroid.memorycenter.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}

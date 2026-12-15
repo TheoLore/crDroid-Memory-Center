@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Memory Center</string>
+    <string name="qs_tile_label">Memory Center</string>
+    <string name="settings_summary">Real-time RAM, zRAM, Deep Sleep, and 4 GB memory tuning</string>
+</resources>

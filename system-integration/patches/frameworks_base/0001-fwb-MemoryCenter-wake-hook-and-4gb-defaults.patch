@@ -1,0 +1,39 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: crDroid Memory Center Contributors <memorycenter@crdroid.org>
+Date: Tue, 15 Dec 2026 18:00:00 +0000
+Subject: [PATCH] frameworks/base: Notify Memory Center when restricted app wakes on user interaction
+
+Target branch: crdroidandroid/android_frameworks_base 16.0
+File: apex/jobscheduler/service/java/com/android/server/usage/AppStandbyController.java
+---
+ .../com/android/server/usage/AppStandbyController.java       | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/apex/jobscheduler/service/java/com/android/server/usage/AppStandbyController.java b/apex/jobscheduler/service/java/com/android/server/usage/AppStandbyController.java
+index 1111111..2222222 100644
+--- a/apex/jobscheduler/service/java/com/android/server/usage/AppStandbyController.java
++++ b/apex/jobscheduler/service/java/com/android/server/usage/AppStandbyController.java
+@@ -2112,8 +2112,20 @@ public class AppStandbyController
+             for (AppIdleStateChangeListener listener : mPackageAccessListeners) {
+                 listener.onAppIdleStateChanged(packageName, userId, idle, bucket, reason);
+                 if (userInteraction) {
+                     listener.onUserInteractionStarted(packageName, userId);
+                 }
+             }
+         }
++        if (userInteraction && bucket <= STANDBY_BUCKET_ACTIVE) {
++            notifyMemoryCenterUserWake(packageName, userId);
++        }
++    }
++
++    private void notifyMemoryCenterUserWake(String packageName, int userId) {
++        if (userId != UserHandle.USER_SYSTEM) return;
++        final Intent wakeIntent = new Intent("org.crdroid.memorycenter.ACTION_PACKAGE_USER_OPENED");
++        wakeIntent.setPackage("org.crdroid.memorycenter");
++        wakeIntent.putExtra("package_name", packageName);
++        mContext.sendBroadcastAsUser(wakeIntent, UserHandle.SYSTEM,
++                android.Manifest.permission.MANAGE_APP_OPS_MODES);
+     }
+ }
+-- 
+2.47.0
